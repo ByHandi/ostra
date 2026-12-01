@@ -5,7 +5,7 @@ name: ostra
 services:
   # Renders garage.toml from the template with BASE_DOMAIN, then exits.
   garage-config:
-    image: busybox:1.37.0
+    image: busybox:1.38.0
     environment:
       BASE_DOMAIN: ${BASE_DOMAIN:?set BASE_DOMAIN in .env, e.g. example.com}
     volumes:
@@ -89,7 +89,7 @@ services:
       start_interval: 2s
 
   caddy:
-    image: caddy:2.11.7-alpine
+    image: caddy:2.11.9-alpine
     restart: unless-stopped
     depends_on:
       garage:
